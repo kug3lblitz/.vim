@@ -242,7 +242,7 @@ alias tmux="tmux -2 -u"
 alias celar="clear"
 # obviously you need to install chess-tui and gnuchess for this to work
 alias chess='chess-tui --engine-path "/usr/bin/gnuchess --uci"'
-alias linkedin='echo "https://www.linkedin.com/in/patrick-werner-207573a2/" | xclip -selection clipboard'
+alias linkedin='echo "https://www.linkedin.com/in/patrick-werner-207573a2/" | wl-copy'
 
 # Only add tendies alias on Arch Linux
 if [ -f /etc/arch-release ]; then
@@ -311,36 +311,35 @@ fi
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # add rust binaries to path
-export PATH="$HOME/.cargo/bin:$PATH"
-. "$HOME/.cargo/env"
+#export PATH="$HOME/.cargo/bin:$PATH"
+#. "$HOME/.cargo/env"
 
 # add custom utility scripts to shell environment. The imperative below can be added to .profile, .xinitrc equivalent to persist between sessions
 export PATH="$HOME/.local/bin:$PATH"
 
-# I had to do this as well, for zed specifically
 # sudo ln -s /home/user/.local/zed.app/bin/zed /usr/local/bin/zed
 
 # ssh agent
 # SSH Agent Setup
-export SSH_ENV="$HOME/.ssh/agent-environment"
+#export SSH_ENV="$HOME/.ssh/agent-environment"
 
-function start_agent {
-    echo "Initializing new SSH agent..."
-    /usr/bin/ssh-agent -s | sed 's/^echo/#echo/' > "${SSH_ENV}"
-    chmod 600 "${SSH_ENV}"
-    . "${SSH_ENV}" > /dev/null
-    /usr/bin/ssh-add ~/.ssh/id_ed25519
-    /usr/bin/ssh-add ~/.ssh/a_second_key
-}
+#function start_agent {
+#    echo "Initializing new SSH agent..."
+#    /usr/bin/ssh-agent -s | sed 's/^echo/#echo/' > "${SSH_ENV}"
+#    chmod 600 "${SSH_ENV}"
+#    . "${SSH_ENV}" > /dev/null
+#    /usr/bin/ssh-add ~/.ssh/id_ed25519
+#    /usr/bin/ssh-add ~/.ssh/a_second_key
+#}
 
 # Source SSH settings, if applicable
-if [ -f "${SSH_ENV}" ]; then
-    . "${SSH_ENV}" > /dev/null
+#if [ -f "${SSH_ENV}" ]; then
+#    . "${SSH_ENV}" > /dev/null
     # Check if the process ID is still running
-    ps -ef | grep ${SSH_AGENT_PID} | grep ssh-agent > /dev/null || {
-        start_agent
-    }
-else
-    start_agent
-fi
+#    ps -ef | grep ${SSH_AGENT_PID} | grep ssh-agent > /dev/null || {
+#        start_agent
+#    }
+#else
+#    start_agent
+#fi
 
