@@ -104,11 +104,12 @@ set_prompt() {
     fi
 
     local py_info="$(py_venv_status)"
+    
+    local nix_info=""
+    [ -n "$IN_NIX_SHELL" ] && nix_info="${CYAN}(nix-shell)${RESET} "
 
     # Main prompt: time user@host directory git_info
-    # PS1="${GREEN}┌─[${RESET}${CYAN}\u${RESET}${GREEN}@${RESET}${CYAN}\h${RESET}${GREEN}]─[${RESET}${BLUE}\w${RESET}${GREEN}]${RESET} ${git_info}\n${GREEN}└─▶${RESET} "
-    # PS1="${GREEN}┌─[${RESET}${YELLOW}\t${RESET}${GREEN}]─[${RESET}${RED}\w${RESET}${GREEN}]${RESET} ${git_info}\n${GREEN}└─▶${RESET} "
-    PS1="${GREEN}┌─[${RESET}${YELLOW}\t${RESET}${GREEN}]─[${RESET}${RED}\w${RESET}${GREEN}]${RESET} ${git_info}${py_info}\n${GREEN}└─▶${RESET} "
+    PS1="${GREEN}┌─[${RESET}${YELLOW}\t${RESET}${GREEN}]─[${RESET}${RED}\w${RESET}${GREEN}]${RESET} ${nix_info}${git_info}${py_info}\n${GREEN}└─▶${RESET} "
 
 }
 
@@ -317,6 +318,8 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 # add custom utility scripts to shell environment. The imperative below can be added to .profile, .xinitrc equivalent to persist between sessions
 export PATH="$HOME/.local/bin:$PATH"
 
+# I had to do this as well, for zed specifically
+export GH_COPILOT_TOKEN="YOUR_TOKEN"
 # sudo ln -s /home/user/.local/zed.app/bin/zed /usr/local/bin/zed
 
 # ssh agent
