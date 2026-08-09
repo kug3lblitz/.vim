@@ -242,7 +242,7 @@ alias vi="nvim"
 alias tmux="tmux -2 -u"
 alias celar="clear"
 # obviously you need to install chess-tui and gnuchess for this to work
-alias chess='chess-tui --engine-path "/usr/bin/gnuchess --uci"'
+alias chess='chess-tui --engine-path "/run/current-system/sw/bin/gnuchess --uci"'
 alias linkedin='echo "https://www.linkedin.com/in/patrick-werner-207573a2/" | wl-copy'
 
 # Only add tendies alias on Arch Linux
@@ -345,4 +345,23 @@ export GH_COPILOT_TOKEN="YOUR_TOKEN"
 #else
 #    start_agent
 #fi
+
+# Enable programmable completion features
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+# Make Tab cycle through choices instead of just beeping/listing
+bind '"\t": menu-complete'
+
+# Make Shift+Tab cycle backwards through choices
+bind '"\e[Z": menu-complete-backward'
+
+# Show all matching options immediately on the first Tab press
+bind 'set show-all-if-ambiguous on'
+
 
