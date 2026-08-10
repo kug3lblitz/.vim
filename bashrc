@@ -319,7 +319,7 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 export PATH="$HOME/.local/bin:$PATH"
 
 # I had to do this as well, for zed specifically
-export GH_COPILOT_TOKEN="YOUR_TOKEN"
+export GH_COPILOT_TOKEN="YOUR_KEY"
 # sudo ln -s /home/user/.local/zed.app/bin/zed /usr/local/bin/zed
 
 # ssh agent
@@ -346,22 +346,26 @@ export GH_COPILOT_TOKEN="YOUR_TOKEN"
 #    start_agent
 #fi
 
-# Enable programmable completion features
+# --- Bash programmable completion (zsh/fish-ish tabbing) ---
+# Load completion (do this unconditionally-ish, but safely)
 if ! shopt -oq posix; then
   if [ -f /usr/share/bash-completion/bash_completion ]; then
     . /usr/share/bash-completion/bash_completion
   elif [ -f /etc/bash_completion ]; then
     . /etc/bash_completion
   fi
+
+  # Improve programmable completion behavior
+  shopt -s progcomp
+  # If available, helps the “menu” style behave better
+  bind 'TAB: menu-complete'
+  bind 'set show-all-if-ambiguous on'
 fi
 
-# Make Tab cycle through choices instead of just beeping/listing
+# Cycle forward/backward through completion menu
+bind '"\t": possible-completions'
 bind '"\t": menu-complete'
+bind '"\e[Z": menu-complete-backward' 2>/dev/null
 
-# Make Shift+Tab cycle backwards through choices
-bind '"\e[Z": menu-complete-backward'
-
-# Show all matching options immediately on the first Tab press
-bind 'set show-all-if-ambiguous on'
-
-
+# Optional: don’t “insert only”; keep the menu interaction smooth
+# bind '"\t": menu-complete'  # already set above
