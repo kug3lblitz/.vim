@@ -104,3 +104,9 @@
 (setq evil-undo-system 'undo-redo)
 (map! :n "u" #'undo
       :n "C-r" #'undo-redo)
+
+;; Enable auto-completion popup automatically in Corfu under Doom
+(after! corfu
+  (setq corfu-auto t
+        corfu-auto-delay 0.1
+        corfu-auto-prefix 2))

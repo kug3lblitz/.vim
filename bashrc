@@ -239,6 +239,7 @@ alias gwip='git add -A; git rm $(git ls-files --deleted) 2> /dev/null; git commi
 
 # Custom aliases from .zshrc
 alias vi="nvim"
+alias emacs="emacs -nw"
 alias tmux="tmux -2 -u"
 alias celar="clear"
 # obviously you need to install chess-tui and gnuchess for this to work
@@ -254,6 +255,9 @@ fi
 if command -v thefuck &> /dev/null; then
     eval $(thefuck --alias fuck 2>/dev/null) || true
 fi
+
+# fzf integration
+eval "$(fzf --bash)"
 
 # Enable vim mode
 set -o vi
