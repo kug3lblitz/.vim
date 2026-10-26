@@ -245,6 +245,8 @@ alias celar="clear"
 # obviously you need to install chess-tui and gnuchess for this to work
 alias chess='chess-tui --engine-path "/run/current-system/sw/bin/gnuchess --uci"'
 alias linkedin='echo "https://www.linkedin.com/in/patrick-werner-207573a2/" | wl-copy'
+alias fwtServers="sed -n '15,43p' /home/pickle/.ssh/keys.txt"
+alias cellphone='echo "423-225-7522" | wl-copy'
 
 # Only add tendies alias on Arch Linux
 if [ -f /etc/arch-release ]; then
@@ -255,9 +257,6 @@ fi
 if command -v thefuck &> /dev/null; then
     eval $(thefuck --alias fuck 2>/dev/null) || true
 fi
-
-# fzf integration
-eval "$(fzf --bash)"
 
 # Enable vim mode
 set -o vi
@@ -373,3 +372,5 @@ bind '"\e[Z": menu-complete-backward' 2>/dev/null
 
 # Optional: don’t “insert only”; keep the menu interaction smooth
 # bind '"\t": menu-complete'  # already set above
+# Force fzf initialization and rebind Ctrl+R
+eval "$(fzf --bash)"
