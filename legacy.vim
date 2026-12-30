@@ -62,3 +62,17 @@ let g:airline_symbols.branch = '⎇'
 let g:airline_symbols.paste = '∥'
 let g:airline_symbols.whitespace = 'Ξ'
 let g:tmuxline_powerline_separators = 0
+
+if has('nvim')
+  lua << EOF
+local ok, blink = pcall(require, 'blink.cmp')
+if ok then
+  blink.setup({
+    keymap = { preset = 'default' },
+    sources = {
+      default = { 'lsp', 'path', 'snippets', 'buffer' },
+    },
+  })
+end
+EOF
+endif
